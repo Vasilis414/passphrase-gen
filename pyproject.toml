@@ -20,6 +20,11 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Security",
 ]
 dependencies = []
@@ -34,6 +39,7 @@ passphrase-gen = "passphrase_gen.cli:main"
 [project.urls]
 Homepage = "https://github.com/Vasilis414/passphrase-gen"
 Issues = "https://github.com/Vasilis414/passphrase-gen/issues"
+Changelog = "https://github.com/Vasilis414/passphrase-gen/releases"
 
 [tool.hatch.version]
 path = "src/passphrase_gen/__init__.py"

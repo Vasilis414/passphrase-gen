@@ -3,18 +3,16 @@
 [![CI](https://github.com/Vasilis414/passphrase-gen/actions/workflows/ci.yml/badge.svg)](https://github.com/Vasilis414/passphrase-gen/actions/workflows/ci.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-<!-- Enable after the first PyPI release:
-[![PyPI](https://img.shields.io/pypi/v/passphrase-gen)](https://pypi.org/project/passphrase-gen/)
--->
 
 Generate strong passwords and memorable passphrases in the terminal, and see
 exactly how strong they are.
 
+## Demo
+
+The command discards the generated passphrase and displays the entropy on stderr.
+
 ```console
-$ passphrase-gen
-RB!ldVZbEz1z7Vto+h4E
-$ passphrase-gen --passphrase --entropy
-lantern-honey-iceberg-blanket-zebra-breeze-hazel-cedar
+$ passphrase-gen --passphrase --entropy >/dev/null
 Entropy: 64.0 bits (strong)
 ```
 

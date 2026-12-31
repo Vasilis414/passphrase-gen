@@ -126,3 +126,38 @@ def test_parse_wordlist():
 
 def test_strength():
     assert [strength(b) for b in (49, 50, 60, 100)] == ["weak", "fair", "strong", "very strong"]
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"wordlist": ("a", "ab", "b", "bb"), "separator": ""},
+        {"wordlist": ("a", "a-a")},
+        {"wordlist": ("SSet", "ßet"), "capitalize": True},
+    ],
+)
+def test_passphrase_rejects_word_encodings_that_can_overstate_entropy(options):
+    with pytest.raises(ValueError, match="uniquely"):
+        PassphrasePolicy(words=2, **options)
+
+
+def test_passphrase_uses_secrets_for_each_word_and_the_suffix(monkeypatch):
+    from passphrase_gen import generator
+
+    picks = iter(("be", "an"))
+
+    def choose(words):
+        assert words == ("an", "be")
+        return next(picks)
+
+    def number(limit):
+        assert limit == 100
+        return 7
+
+    monkeypatch.setattr(generator.secrets, "choice", choose)
+    monkeypatch.setattr(generator.secrets, "randbelow", number)
+    policy = PassphrasePolicy(
+        words=2, wordlist=("an", "be"), separator="", capitalize=True, number=True,
+    )
+    assert policy.generate() == "BeAn07"
+    assert policy.entropy_bits == pytest.approx(2 + math.log2(100))

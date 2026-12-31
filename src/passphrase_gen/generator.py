@@ -97,10 +97,21 @@ class PassphrasePolicy:
         if len(self.wordlist) < 2:
             raise ValueError("the word list needs at least 2 different words")
 
+        rendered = [self._render(word) for word in self.wordlist]
+        if len(set(rendered)) != len(rendered):
+            raise ValueError("capitalization must uniquely identify each word")
+        if self.words > 1:
+            # Append a virtual separator after the last word. Prefix-free
+            # tokens then guarantee that the output identifies one sequence.
+            tokens = sorted(word + self.separator for word in rendered)
+            if any(right.startswith(left) for left, right in zip(tokens, tokens[1:])):
+                raise ValueError("choose a separator that uniquely delimits the words")
+
+    def _render(self, word: str) -> str:
+        return word[:1].upper() + word[1:] if self.capitalize else word
+
     def generate(self) -> str:
-        parts = [secrets.choice(self.wordlist) for _ in range(self.words)]
-        if self.capitalize:
-            parts = [word[:1].upper() + word[1:] for word in parts]
+        parts = [self._render(secrets.choice(self.wordlist)) for _ in range(self.words)]
         if self.number:
             parts.append(f"{secrets.randbelow(100):02d}")
         return self.separator.join(parts)

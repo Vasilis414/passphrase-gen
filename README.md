@@ -82,6 +82,10 @@ passphrase-gen --copy                   # to the clipboard, not the screen
 Only the secrets are written to standard output, so piping is safe. Messages and
 entropy go to standard error.
 
+Choose a separator that uniquely delimits words from your list. For example,
+use a space with a list of single words. The generator rejects options that
+could make distinct word choices produce the same passphrase.
+
 ## How strong is strong enough?
 
 Entropy counts how many results were equally possible: each extra bit doubles
